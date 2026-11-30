@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -45,40 +46,15 @@
             box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
         }
 
-        /* Анимация появления текста с пружинистым эффектом */
-        .reveal-wrapper {
-            opacity: 0;
-            transform: translateY(35px) scale(0.75);
-            filter: blur(8px);
-            pointer-events: none;
-            transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* Анимация импульса кнопки при каждом нажатии */
+        @keyframes btnPulse {
+            0% { transform: scale(0.94); }
+            45% { transform: scale(1.12); box-shadow: 0 0 55px rgba(236, 72, 153, 0.85), 0 0 90px rgba(168, 85, 247, 0.55); }
+            100% { transform: scale(1); }
         }
 
-        .reveal-wrapper.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            filter: blur(0);
-            pointer-events: auto;
-        }
-
-        /* Анимация повторного "подпрыгивания" при клике, когда текст уже виден */
-        @keyframes textBounce {
-            0% { transform: scale(1); }
-            30% { transform: scale(1.14) rotate(-2deg); }
-            60% { transform: scale(0.96) rotate(1deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        .bounce-trigger {
-            animation: textBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* Градиентная заливка для текста */
-        .gradient-text {
-            background: linear-gradient(to right, #f472b6, #c084fc, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 30px rgba(192, 132, 252, 0.25);
+        .pulse-trigger {
+            animation: btnPulse 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         /* Стили для разлетающихся частиц */
@@ -90,13 +66,13 @@
         }
     </style>
 </head>
-<body class="min-h-screen w-full flex flex-col items-center justify-center relative px-4">
+<body class="min-h-screen w-full flex items-center justify-center relative px-4">
 
     <!-- Декоративное фоновое свечение -->
     <div class="absolute w-72 h-72 sm:w-96 sm:h-96 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-    <!-- Основной контейнер по центру экрана -->
-    <main class="relative z-10 flex flex-col items-center justify-center text-center max-w-2xl w-full">
+    <!-- Основной контейнер ровно по центру экрана -->
+    <main class="relative z-10 flex items-center justify-center">
         
         <!-- Интерактивная кнопка -->
         <button 
@@ -108,35 +84,18 @@
             попа
         </button>
 
-        <!-- Контейнер для выплывающей надписи -->
-        <div id="resultContainer" class="reveal-wrapper mt-10 sm:mt-12 min-h-[80px] flex flex-col items-center justify-center">
-            <h1 id="resultText" class="gradient-text text-4xl sm:text-6xl md:text-7xl font-black tracking-tight lowercase leading-tight">
-                егор толстый
-            </h1>
-            <p id="subHint" class="text-zinc-500 text-xs sm:text-sm mt-3 font-medium tracking-wide opacity-80">
-                нажми еще раз, чтобы скрыть или потрясти
-            </p>
-        </div>
-
     </main>
 
-    <!-- Небольшая кнопка сброса внизу, появляется после активации -->
-    <button 
-        id="hideBtn" 
-        type="button"
-        class="fixed bottom-8 text-zinc-500 hover:text-zinc-300 text-sm font-medium transition-opacity duration-300 opacity-0 pointer-events-none px-4 py-2 rounded-xl hover:bg-white/5"
-    >
-        Скрыть надпись
-    </button>
+    <!-- 
+        Аудиоплеер: закиньте свой аудиофайл в репозиторий рядом с index.html 
+        и при необходимости измените имя файла в атрибуте src="sound.mp3" (например, на "popa.mp3" или "sound.ogg")
+    -->
+    <audio id="popaSound" src="sound.mp3" preload="auto"></audio>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const actionBtn = document.getElementById('actionBtn');
-            const resultContainer = document.getElementById('resultContainer');
-            const resultText = document.getElementById('resultText');
-            const hideBtn = document.getElementById('hideBtn');
-
-            let isRevealed = false;
+            const popaSound = document.getElementById('popaSound');
 
             // Палитра для частиц при клике
             const colors = ['#ec4899', '#a855f7', '#6366f1', '#f472b6', '#38bdf8', '#fbbf24'];
@@ -195,36 +154,25 @@
             /**
              * Обработчик нажатия на главную кнопку
              */
-            actionBtn.addEventListener('click', (e) => {
-                // Определяем координаты центра кнопки для спавна частиц
+            actionBtn.addEventListener('click', () => {
+                // 1. Определяем координаты центра кнопки и запускаем салют из частиц
                 const rect = actionBtn.getBoundingClientRect();
                 const centerX = rect.left + rect.width / 2;
                 const centerY = rect.top + rect.height / 2;
-
                 spawnParticles(centerX, centerY);
 
-                if (!isRevealed) {
-                    // Первое появление надписи
-                    isRevealed = true;
-                    resultContainer.classList.add('visible');
-                    hideBtn.classList.remove('opacity-0', 'pointer-events-none');
-                } else {
-                    // Повторное нажатие: перезапускаем пружинистую анимацию текста
-                    resultText.classList.remove('bounce-trigger');
-                    // Форсируем перерисовку (reflow) для перезапуска CSS-анимации
-                    void resultText.offsetWidth;
-                    resultText.classList.add('bounce-trigger');
-                }
-            });
+                // 2. Перезапускаем анимацию пульсации/подпрыгивания самой кнопки
+                actionBtn.classList.remove('pulse-trigger');
+                void actionBtn.offsetWidth; // Сброс reflow для повторного запуска анимации
+                actionBtn.classList.add('pulse-trigger');
 
-            /**
-             * Плавное скрытие надписи по нажатию на нижнюю кнопку
-             */
-            hideBtn.addEventListener('click', () => {
-                isRevealed = false;
-                resultContainer.classList.remove('visible');
-                resultText.classList.remove('bounce-trigger');
-                hideBtn.classList.add('opacity-0', 'pointer-events-none');
+                // 3. Сбрасываем звук в начало и запускаем воспроизведение
+                if (popaSound) {
+                    popaSound.currentTime = 0;
+                    popaSound.play().catch((err) => {
+                        console.warn('Не удалось воспроизвести звук. Убедитесь, что файл загружен в репозиторий:', err);
+                    });
+                }
             });
         });
     </script>
