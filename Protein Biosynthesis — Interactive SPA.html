@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protein Biosynthesis — Презентация, Словарь и Памятка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bio: {
+                            bg: '#FAFAFA',
+                            surface: '#FFFFFF',
+                            border: '#E5E7EB',
+                            indigo: '#25388C',
+                            indigoLight: '#EEF2FF',
+                            coral: '#D9534F',
+                            coralLight: '#FEF2F2',
+                            slate: '#1E293B',
+                            muted: '#64748B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Базовые стили и настройки для печати */
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .term-btn {
+            border-bottom: 1.5px dashed #3B82F6;
+            color: #1E3A8A;
+            background-color: rgba(239, 246, 255, 0.7);
+            padding: 0 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-weight: 500;
+            display: inline-block;
+            line-height: 1.35;
+        }
+        .term-btn:hover, .term-btn:focus {
+            background-color: #DBEAFE;
+            border-bottom-style: solid;
+            outline: none;
+        }
+        /* Анимация появления вкладок */
+        .tab-panel {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Скрытие скроллбара для горизонтальных фильтров на мобильных */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media print {
+            header, nav, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+            }
+            #panel-guide {
+                display: block !important;
+            }
+            .guide-card {
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Верхняя адаптивная навигация -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:h-16 gap-3">
+                <!-- Логотип / Заголовок проекта -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-900 flex items-center justify-center text-white shadow-sm">
+                            <!-- Иконка двойной спирали / молекулы -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 5c4 0 6 4 8 7s4 7 8 7" stroke-linecap="round"/>
+                                <path d="M20 5c-4 0-6 4-8 7s-4 7-8 7" stroke-linecap="round" stroke="#F87171"/>
+                                <line x1="7" y1="8" x2="17" y2="8" stroke-width="1.5"/>
+                                <line x1="7" y1="16" x2="17" y2="16" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-sm sm:text-base tracking-tight text-slate-900 block leading-none">PROTEIN BIOSYNTHESIS</span>
+                            <span class="text-[11px] text-slate-500 font-medium tracking-wide uppercase">Molecular Biology Portal</span>
+                        </div>
+                    </div>
+                    <span class="sm:hidden text-xs font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">6 slides</span>
+                </div>
+
+                <!-- Переключатель 3 основных вкладок -->
+                <nav aria-label="Основные разделы" class="grid grid-cols-3 sm:flex bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 gap-1">
+                    <button type="button" onclick="switchTab('presentation')" id="tab-btn-presentation"
+                        class="nav-tab-btn px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 bg-white text-indigo-950 shadow-sm">
+                        <svg class="w-4 h-4 shrink-0 hidden xs:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                        <span>Презентация</span>
+                    </button>
+                    <button type="button" onclick="switchTab('glossary')" id="tab-btn-glossary"
+                        class="nav-tab-btn px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0 hidden xs:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>
+                        </svg>
+                        <span>Словарь</span>
+                    </button>
+                    <button type="button" onclick="switchTab('guide')" id="tab-btn-guide"
+                        class="nav-tab-btn px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4 shrink-0 hidden xs:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        <span>Памятка</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контейнер контента -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =====================================================================
+             ВКЛАДКА 1: ИНТЕРАКТИВНАЯ ПРЕЗЕНТАЦИЯ (6 СЛАЙДОВ)
+             ===================================================================== -->
+        <section id="panel-presentation" class="tab-panel space-y-5">
+            <!-- Панель управления плеером -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
+                    <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-900 font-medium px-2.5 py-1 rounded-lg border border-indigo-100">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                        Нажимайте на <span class="underline decoration-dashed decoration-blue-500">выделенные термины</span> для перевода
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                    <!-- Переключатель режима: Плеер / Сетка -->
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                        <button type="button" id="view-single-btn" onclick="setPresentationMode('single')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-900 shadow-xs transition">
+                            Слайд-плеер
+                        </button>
+                        <button type="button" id="view-grid-btn" onclick="setPresentationMode('grid')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+                            Все слайды (6)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ ОДИНОЧНОГО СЛАЙДА (ПЛЕЕР С ПОДДЕРЖКОЙ СВАЙПОВ И СТРЕЛОК) -->
+            <div id="presentation-single-view" class="space-y-4">
+                <!-- Область слайда -->
+                <div id="slide-touch-area" class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden min-h-[430px] sm:min-h-[500px] flex flex-col justify-between relative select-none sm:select-text">
+                    <!-- Верхняя полоска прогресса -->
+                    <div class="w-full h-1 bg-slate-100">
+                        <div id="slide-progress-bar" class="h-full bg-indigo-800 transition-all duration-300" style="width: 16.66%;"></div>
+                    </div>
+
+                    <!-- Контейнер текущего слайда -->
+                    <div id="active-slide-container" class="p-5 sm:p-10 flex-1 flex flex-col justify-center">
+                        <!-- Рендерится через JS -->
+                    </div>
+
+                    <!-- Нижний колонтитул слайда -->
+                    <div class="px-5 sm:px-10 py-3 bg-slate-50/80 border-t border-gray-100 flex items-center justify-between text-xs text-slate-400">
+                        <span>PROTEIN BIOSYNTHESIS • Interactive Deck</span>
+                        <span id="slide-footer-counter" class="font-mono font-medium text-slate-600">Slide 1 / 6</span>
+                    </div>
+                </div>
+
+                <!-- Кнопки управления слайдами + точки навигации -->
+                <div class="flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-2xl p-3 sm:px-5 shadow-xs">
+                    <button type="button" id="prev-slide-btn" onclick="changeSlide(-1)"
+                        class="px-4 py-2.5 rounded-xl border border-gray-200 bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-medium text-sm flex items-center gap-2 transition disabled:opacity-40 disabled:pointer-events-none">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                        <span>Назад</span>
+                    </button>
+
+                    <!-- Индикаторы слайдов -->
+                    <div class="flex items-center gap-1.5 sm:gap-2" id="slide-dots">
+                        <!-- Генерируется JS -->
+                    </div>
+
+                    <button type="button" id="next-slide-btn" onclick="changeSlide(1)"
+                        class="px-4 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 active:scale-[0.99] text-white font-medium text-sm flex items-center gap-2 transition disabled:opacity-40 disabled:pointer-events-none">
+                        <span>Вперёд</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+                <p class="text-center text-xs text-slate-400 sm:hidden">Подсказка: смахните слайд влево или вправо для переключения</p>
+            </div>
+
+            <!-- РЕЖИМ СЕТКИ (ВСЕ 6 СЛАЙДОВ СРАЗУ) -->
+            <div id="presentation-grid-view" class="hidden space-y-6">
+                <!-- Генерируется через JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ВКЛАДКА 2: СЛОВАРЬ И ПЕРЕВОД СЛОВ / ПРЕДЛОЖЕНИЙ
+             ===================================================================== -->
+        <section id="panel-glossary" class="tab-panel hidden space-y-6">
+            <!-- Заголовок и панель инструментов словаря -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Словарь терминов и перевод слайдов</h1>
+                        <p class="text-sm text-slate-500 mt-1">Все сложные английские слова и научные термины из презентации с транскрипцией, переводом и пояснением.</p>
+                    </div>
+                    <!-- Режим карточек для запоминания -->
+                    <button type="button" id="toggle-flashcard-btn" onclick="toggleFlashcardMode()"
+                        class="self-start sm:self-center px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-950 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span id="flashcard-btn-text">Режим самопроверки: Выкл</span>
+                    </button>
+                </div>
+
+                <!-- Поиск и фильтры по слайдам -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+                    <div class="md:col-span-5 relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <input type="text" id="glossary-search" oninput="renderGlossary()"
+                            placeholder="Поиск на английском или русском..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-indigo-500 focus:outline-none transition">
+                    </div>
+
+                    <div class="md:col-span-7 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                        <button type="button" onclick="setGlossaryFilter('all')" data-filter="all"
+                            class="glossary-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-indigo-900 text-white transition">
+                            Все слова
+                        </button>
+                        <button type="button" onclick="setGlossaryFilter('1-2')" data-filter="1-2"
+                            class="glossary-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Слайды 1–2
+                        </button>
+                        <button type="button" onclick="setGlossaryFilter('3')" data-filter="3"
+                            class="glossary-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Слайд 3 (Процессинг)
+                        </button>
+                        <button type="button" onclick="setGlossaryFilter('4')" data-filter="4"
+                            class="glossary-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Слайд 4 (Рибосома)
+                        </button>
+                        <button type="button" onclick="setGlossaryFilter('5')" data-filter="5"
+                            class="glossary-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                            Слайд 5 (Факты)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка карточек словаря -->
+            <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Генерируется через JS -->
+            </div>
+
+            <!-- Построчный разбор и перевод ключевых предложений презентации -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-lg font-bold text-slate-900">Построчный перевод текстов презентации</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Полный литературный перевод каждого англоязычного слайда с разбором ключевых конструкций.</p>
+                </div>
+                <div id="sentence-breakdown-list" class="space-y-4">
+                    <!-- Генерируется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             ВКЛАДКА 3: ПОДРОБНАЯ ПАМЯТКА ПО БИОСИНТЕЗУ БЕЛКА
+             ===================================================================== -->
+        <section id="panel-guide" class="tab-panel hidden space-y-6">
+            <!-- Шапка памятки с поиском и кнопкой печати -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-md mb-2">
+                            Полный конспект и справочник
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Биосинтез белка: от ДНК до функциональной молекулы</h1>
+                        <p class="text-sm text-slate-500 mt-1">Подробный разбор всех этапов, ферментов, энергетических затрат и отличий прокариот от эукариот.</p>
+                    </div>
+                    <button type="button" onclick="window.print()"
+                        class="no-print self-start sm:self-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium flex items-center gap-2 transition shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                        <span>Печать / Сохранить PDF</span>
+                    </button>
+                </div>
+
+                <!-- Поиск по тексту памятки -->
+                <div class="no-print relative max-w-md">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="guide-search" oninput="filterGuideSections()"
+                        placeholder="Найти раздел (например: сплайсинг, рибосома, ГТФ)..."
+                        class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:border-indigo-500 focus:outline-none transition">
+                </div>
+
+                <!-- Быстрое оглавление -->
+                <div class="no-print pt-2 border-t border-gray-100">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Быстрая навигация по разделам:</p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <a href="#sec-dogma" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">1. Центральная догма</a>
+                        <a href="#sec-code" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">2. Генетический код</a>
+                        <a href="#sec-transcription" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">3. Транскрипция</a>
+                        <a href="#sec-processing" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">4. Процессинг и сплайсинг</a>
+                        <a href="#sec-trna" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">5. Экспорт мРНК и тРНК</a>
+                        <a href="#sec-translation" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">6. Трансляция на рибосоме</a>
+                        <a href="#sec-folding" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-900 text-slate-700 font-medium transition">7. Фолдинг и модификации</a>
+                        <a href="#sec-cheatsheet" class="px-3 py-1.5 rounded-lg bg-indigo-900 text-white font-medium transition">8. Сводная шпаргалка</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контейнер разделов памятки -->
+            <div id="guide-sections-container" class="space-y-6">
+
+                <!-- РАЗДЕЛ 1 -->
+                <article id="sec-dogma" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">01</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Общая схема и центральная догма молекулярной биологии</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <strong>Биосинтез белка</strong> (протеиногенез) — это фундаментальный анаболический (пластический) процесс сборки полипептидных цепей из аминокислот на основе генетической информации, закодированной в ДНК. Он восполняет постоянную убыль клеточных белков (разрушаемых протеасомами или выводимых из клетки путём экзоцитоза).
+                    </p>
+                    <!-- Визуальная схема центральной догмы -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center">
+                        <div class="px-4 py-2.5 bg-white border border-indigo-200 rounded-lg shadow-2xs w-full sm:w-auto">
+                            <span class="text-xs font-mono text-indigo-600 block">Хранение</span>
+                            <span class="font-bold text-slate-900">ДНК (DNA)</span>
+                        </div>
+                        <div class="flex flex-col items-center text-xs text-slate-500">
+                            <span class="font-medium text-indigo-900">Транскрипция</span>
+                            <span class="font-mono text-base">→</span>
+                        </div>
+                        <div class="px-4 py-2.5 bg-white border border-blue-200 rounded-lg shadow-2xs w-full sm:w-auto">
+                            <span class="text-xs font-mono text-blue-600 block">Перенос</span>
+                            <span class="font-bold text-slate-900">мРНК (mRNA)</span>
+                        </div>
+                        <div class="flex flex-col items-center text-xs text-slate-500">
+                            <span class="font-medium text-rose-700">Трансляция</span>
+                            <span class="font-mono text-base">→</span>
+                        </div>
+                        <div class="px-4 py-2.5 bg-white border border-rose-200 rounded-lg shadow-2xs w-full sm:w-auto">
+                            <span class="text-xs font-mono text-rose-600 block">Функция</span>
+                            <span class="font-bold text-slate-900">БЕЛОК (Protein)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="border border-gray-200 rounded-xl p-4 bg-slate-50/50">
+                            <h3 class="font-semibold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                Прокариоты (бактерии, археи)
+                            </h3>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-4">
+                                <li>Нет ядра: транскрипция и трансляция идут <strong>одновременно</strong> в цитоплазме.</li>
+                                <li>Гены непрерывны (нет интронов), поэтому <strong>сплайсинг отсутствует</strong>.</li>
+                                <li>Рибосомы мельче — <strong>70S</strong> (субъединицы 50S и 30S).</li>
+                            </ul>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-4 bg-indigo-50/30">
+                            <h3 class="font-semibold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-indigo-700"></span>
+                                Эукариоты (растения, животные, грибы)
+                            </h3>
+                            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc pl-4">
+                                <li>Процессы разделены в пространстве и времени: транскрипция в <strong>ядре</strong>, трансляция в <strong>цитоплазме</strong> (или на шероховатой ЭПС).</li>
+                                <li>Есть прерывистая структура генов (экзоны и интроны) → обязателен <strong>процессинг</strong>.</li>
+                                <li>Рибосомы крупнее — <strong>80S</strong> (субъединицы 60S и 40S).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 2 -->
+                <article id="sec-code" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">02</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Свойства генетического кода</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <strong>Генетический код</strong> — это система записи последовательности аминокислот в белке с помощью последовательности нуклеотидов в ДНК и мРНК.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">1. Триплетность</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Одну аминокислоту кодирует тройка нуклеотидов — <strong>триплет (кодон)</strong>. Всего существует 4³ = 64 кодона.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">2. Однозначность (специфичность)</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Каждый конкретный кодон шифрует <strong>только одну</strong> строго определённую аминокислоту.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">3. Вырожденность (избыточность)</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Одна и та же аминокислота (кроме Met и Trp) может кодироваться <strong>несколькими кодонами</strong> (от 2 до 6). Это защищает от мутаций.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">4. Неперекрываемость</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Кодоны считываются последовательно друг за другом; один нуклеотид не входит в состав двух соседних триплетов.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">5. Непрерывность (без знаков препинания)</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Между кодонами внутри кодирующей рамки считывания нет разделителей. Выпадение одного нуклеотида сдвигает всю рамку.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-gray-200">
+                            <span class="text-xs font-mono font-semibold text-indigo-800">6. Универсальность</span>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Код един для всех живых организмов на Земле — от бактерий до человека (доказательство единства происхождения жизни).</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 text-xs sm:text-sm text-slate-800 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+                        <div>
+                            <strong class="text-amber-900">Знаки пунктуации в мРНК:</strong>
+                            <span class="block sm:inline sm:ml-2">Старт-кодон: <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">АУГ (AUG)</code> — кодирует метионин (Met).</span>
+                        </div>
+                        <div>
+                            Стоп-кодоны (нонсенс-кодоны): <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">УАА</code>, <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">УАГ</code>, <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold">УГА</code> (не кодируют аминокислоты).
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 3 -->
+                <article id="sec-transcription" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">03</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Этап I: Транскрипция (Transcription)</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <strong>Транскрипция</strong> — это матричный синтез молекулы РНК на матрице одной из цепей ДНК (транскрибируемой/матричной цепи). У эукариот происходит в <strong>ядре</strong>. Главный фермент — <strong>ДНК-зависимая РНК-полимераза</strong> (для синтеза мРНК у эукариот используется РНК-полимераза II).
+                    </p>
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-indigo-700 pl-4 py-1">
+                            <h3 class="font-semibold text-slate-900 text-sm sm:text-base">1. Инициация</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">РНК-полимераза при участии факторов транскрипции распознаёт особый регуляторный участок ДНК перед геном — <strong>промотор</strong> (часто содержит ТАТА-бокс). Двойная спираль ДНК локально расплетается (образуется транскрипционный пузырь).</p>
+                        </div>
+                        <div class="border-l-4 border-indigo-500 pl-4 py-1">
+                            <h3 class="font-semibold text-slate-900 text-sm sm:text-base">2. Элонгация</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">РНК-полимераза движется вдоль матричной цепи ДНК в направлении <strong>3' → 5'</strong> и синтезирует цепь пре-мРНК в направлении <strong>5' → 3'</strong> строго по принципу комплементарности: <code class="font-mono bg-slate-100 px-1 rounded">А(ДНК) → У(РНК)</code>, <code class="font-mono bg-slate-100 px-1 rounded">Т → А</code>, <code class="font-mono bg-slate-100 px-1 rounded">Г → Ц</code>, <code class="font-mono bg-slate-100 px-1 rounded">Ц → Г</code>.</p>
+                        </div>
+                        <div class="border-l-4 border-indigo-300 pl-4 py-1">
+                            <h3 class="font-semibold text-slate-900 text-sm sm:text-base">3. Терминация</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Фермент достигает последовательности конца гена — <strong>терминатора</strong>. Синтез прекращается, незрелая <strong>пре-мРНК</strong> отделяется от матрицы, а двойная спираль ДНК восстанавливается.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 4 -->
+                <article id="sec-processing" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">04</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Этап II: Посттранскрипционная модификация (Процессинг пре-мРНК)</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        У эукариот первичный транскрипт (<strong>пре-мРНК</strong>) не готов к трансляции и проходит созревание в ядре, включающее три ключевых процесса:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-amber-800 uppercase">1. 5'-кэпирование</span>
+                            <h3 class="font-semibold text-slate-900 text-sm">Присоединение 5'-кэпа</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">К 5'-концу пре-мРНК присоединяется модифицированный нуклеотид (7-метилгуанозин). <strong>Функции:</strong> защищает мРНК от разрушения экзонуклеазами и служит сигналом для посадки малой субъединицы рибосомы.</p>
+                        </div>
+                        <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-amber-800 uppercase">2. Полиаденилирование</span>
+                            <h3 class="font-semibold text-slate-900 text-sm">Поли-А хвост на 3'-конце</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Фермент поли-А-полимераза добавляет к 3'-концу цепочку из 100–250 остатков аденина (Poly-A tail). Это повышает стабильность молекулы и облегчает её выход из ядра.</p>
+                        </div>
+                        <div class="bg-blue-50/50 border border-blue-200/80 rounded-xl p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-blue-800 uppercase">3. Сплайсинг (Splicing)</span>
+                            <h3 class="font-semibold text-slate-900 text-sm">Вырезание интронов</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Комплекс <strong>сплайсосома</strong> вырезает некодирующие участки (<strong>интроны</strong>) и сшивает информативные участки (<strong>экзоны</strong>). Благодаря <em>альтернативному сплайсингу</em> один ген может кодировать несколько разных белков.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 5 -->
+                <article id="sec-trna" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">05</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Экспорт мРНК и подготовка аминокислот (роль тРНК)</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        Зрелая мРНК транспортируется из ядра в цитоплазму через <strong>комплексы ядерных пор</strong> (Nuclear pore complex). Параллельно в цитоплазме идёт «зарядка» транспортных РНК:
+                    </p>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-5">
+                        <li><strong>Строение тРНК («клеверный лист»):</strong> небольшая молекула из 75–95 нуклеотидов. Имеет две главные функциональные части: <strong>антикодоновую петлю</strong> (триплет, комплементарный кодону мРНК) и <strong>акцепторный 3'-стебель</strong> (оканчивается последовательностью ЦЦА, куда крепится аминокислота).</li>
+                        <li><strong>Рекогниция (активация аминокислот):</strong> высокоспецифичный фермент <strong>аминоацил-тРНК-синтетаза</strong> (свой для каждой из 20 аминокислот) присоединяет нужную аминокислоту к её тРНК. На это тратится энергия <strong>1 молекулы АТФ</strong> (гидролизуется до АМФ и пирофосфата, что эквивалентно затрате 2 макроэргических связей).</li>
+                    </ul>
+                </article>
+
+                <!-- РАЗДЕЛ 6 -->
+                <article id="sec-translation" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-rose-700 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">06</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Этап III: Трансляция на рибосоме (Translation)</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        <strong>Трансляция</strong> — это перевод последовательности нуклеотидов мРНК в последовательность аминокислот полипептидной цепи. Происходит на <strong>рибосомах</strong> (состоят из рРНК и рибосомных белков).
+                    </p>
+
+                    <!-- Три функциональных сайта рибосомы -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-rose-50/40 p-4 rounded-xl border border-rose-100">
+                        <div class="bg-white p-3 rounded-lg border border-rose-200/70">
+                            <span class="font-mono font-bold text-rose-700 text-sm">A-сайт (Аминоацильный)</span>
+                            <p class="text-xs text-slate-600 mt-1">Входной участок, куда поступает новая тРНК, несущая очередную аминокислоту.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-rose-200/70">
+                            <span class="font-mono font-bold text-rose-700 text-sm">P-сайт (Пептидильный)</span>
+                            <p class="text-xs text-slate-600 mt-1">Центральный участок, где удерживается тРНК с растущей полипептидной цепью.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-rose-200/70">
+                            <span class="font-mono font-bold text-rose-700 text-sm">E-сайт (Выходной / Exit)</span>
+                            <p class="text-xs text-slate-600 mt-1">Участок, через который освободившаяся (деацилированная) тРНК покидает рибосому.</p>
+                        </div>
+                    </div>
+
+                    <!-- Три стадии трансляции -->
+                    <div class="space-y-3 pt-1">
+                        <div class="p-4 rounded-xl border border-gray-200">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Стадия 1. Инициация трансляции</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Малая субъединица рибосомы связывается с 5'-кэпом мРНК и скользит до старт-кодона <strong>АУГ</strong>. Туда приходит инициаторная мет-тРНК (антикодон УАЦ). Затем присоединяется большая субъединица, и инициаторная тРНК оказывается в <strong>P-сайте</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-gray-200">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Стадия 2. Элонгация (удлинение цепи)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Цикл из трёх шагов повторяется для каждого нового кодона (с затратой <strong>2 молекул ГТФ</strong> на цикл):<br>
+                            1) <em>Связывание:</em> новая аминоацил-тРНК входит в свободный <strong>A-сайт</strong> (если антикодон комплементарен кодону).<br>
+                            2) <em>Образование пептидной связи:</em> каталитический центр большой субъединицы (<strong>пептидилтрансфераза</strong> — это рибозим, т.е. сама рРНК!) переносит пептид из P-сайта на аминокислоту в A-сайте.<br>
+                            3) <em>Транслокация:</em> рибосома шагает по мРНК ровно на 1 триплет (3 нуклеотида) в направлении <strong>5' → 3'</strong>. Пустая тРНК уходит через E-сайт, а пептидил-тРНК перемещается в P-сайт.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-gray-200">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Стадия 3. Терминация трансляции</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Когда в A-сайт попадает один из <strong>стоп-кодонов (УАА, УАГ, УГА)</strong>, туда вместо тРНК заходят белковые <strong>факторы терминации (RF)</strong>. Они гидролизуют связь между полипептидом и последней тРНК: готовый белок высвобождается, а рибосома распадается на субъединицы.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 7 -->
+                <article id="sec-folding" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">07</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Этап IV: Фолдинг и посттрансляционные модификации</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        Сразу после выхода из рибосомы линейная полипептидная цепь ещё не обладает биологической активностью. Чтобы стать рабочим ферментом или рецептором, она проходит два заключительных этапа:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-gray-200">
+                            <h3 class="font-bold text-slate-900 text-sm">Фолдинг белка (Protein Folding)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Самопроизвольная или управляемая укладка полипептида в уникальную пространственную 3D-конформацию: из <em>первичной</em> структуры (цепочки аминокислот) формируются <em>вторичная</em> (α-спирали и β-складчатые слои за счёт водородных связей), <em>третичная</em> (глобула или фибрилла) и при необходимости <em>четвертичная</em>. От ошибок сворачивания белок защищают специальные белки-помощники — <strong>шапероны</strong>.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-gray-200">
+                            <h3 class="font-bold text-slate-900 text-sm">Посттрансляционные модификации</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Химическое «допиливание» белка в эндоплазматической сети (ЭПС) и аппарате Гольджи:
+                                <br>• <strong>Ограниченный протеолиз</strong> (вырезание стартового метионина или превращение проинсулина в активный инсулин);
+                                <br>• <strong>Гликозилирование</strong> (присоединение углеводов для мембранных белков);
+                                <br>• <strong>Фосфорилирование</strong> и образование дисульфидных (S–S) мостиков.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- РАЗДЕЛ 8: СВОДНАЯ ТАБЛИЦА -->
+                <article id="sec-cheatsheet" class="guide-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-900 text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">08</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Сводная таблица-шпаргалка участников биосинтеза</h2>
+                    </div>
+
+                    <div class="overflow-x-auto border border-gray-200 rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-gray-200">
+                                    <th class="py-3 px-4 font-semibold">Участник</th>
+                                    <th class="py-3 px-4 font-semibold">Локализация (эукариоты)</th>
+                                    <th class="py-3 px-4 font-semibold">Главная роль в процессе</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-slate-700">
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">ДНК (матричная цепь)</td>
+                                    <td class="py-3 px-4">Ядро (и митохондрии/пластиды)</td>
+                                    <td class="py-3 px-4">Хранит первичную наследственную информацию о структуре всех белков.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">РНК-полимераза</td>
+                                    <td class="py-3 px-4">Ядро</td>
+                                    <td class="py-3 px-4">Расплетает ДНК и синтезирует пре-мРНК по принципу комплементарности.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">мРНК (иРНК)</td>
+                                    <td class="py-3 px-4">Ядро → Цитоплазма</td>
+                                    <td class="py-3 px-4">Переносит копию гена к рибосоме; служит непосредственной матрицей при трансляции.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">тРНК (адаптер)</td>
+                                    <td class="py-3 px-4">Цитоплазма</td>
+                                    <td class="py-3 px-4">Доставляет конкретные аминокислоты в рибосому и опознаёт кодон мРНК своим антикодоном.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">рРНК и Рибосома</td>
+                                    <td class="py-3 px-4">Цитоплазма / Шероховатая ЭПС</td>
+                                    <td class="py-3 px-4">Удерживает мРНК и тРНК в правильной ориентации; рРНК катализирует пептидную связь.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-3 px-4 font-semibold text-indigo-950">АТФ и ГТФ</td>
+                                    <td class="py-3 px-4">Вся клетка</td>
+                                    <td class="py-3 px-4">Источники энергии (на 1 пептидную связь тратится минимум 4 макроэргические связи; до 90% энергии клетки).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ВСПЛЫВАЮЩАЯ КАРТОЧКА (POPOVER / MODAL) ДЛЯ ПЕРЕВОДА КЛИКАБЕЛЬНЫХ ТЕРМИНОВ НА СЛАЙДАХ -->
+    <div id="term-popover-backdrop" onclick="closeTermPopover()" class="fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-[2px] hidden items-end sm:items-center justify-center p-4 transition-opacity">
+        <div onclick="event.stopPropagation()" class="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-3 transform transition-all">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="popover-slide-badge" class="text-[11px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">Slide 2</span>
+                    <h3 id="popover-en" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Transcription</h3>
+                    <p id="popover-transcription" class="text-xs font-mono text-slate-400">[trænˈskrɪpʃn]</p>
+                </div>
+                <button type="button" onclick="closeTermPopover()" aria-label="Закрыть"
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="pt-2 border-t border-gray-100">
+                <p class="text-xs uppercase font-semibold text-slate-400 tracking-wider">Перевод</p>
+                <p id="popover-ru" class="text-base font-semibold text-indigo-950 mt-0.5">Транскрипция</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <p class="text-xs uppercase font-semibold text-slate-400 tracking-wider mb-1">Пояснение</p>
+                <p id="popover-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">...</p>
+            </div>
+            <div class="pt-1 flex justify-end">
+                <button type="button" onclick="jumpToGlossaryFromPopover()" class="text-xs font-medium text-indigo-700 hover:text-indigo-900 flex items-center gap-1">
+                    <span>Открыть в полном словаре</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="border-t border-gray-200 bg-white mt-12 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Protein Biosynthesis • Учебный интерактивный портал по презентации</span>
+            <span>Авторы презентации: Chumakov I., Korenkov I., Mekhryakov M., Zubko G., Ivanov A., Bilous E.</span>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================================================
+           БАЗА ДАННЫХ СЛОВАРЯ (ВСЕ СЛОЖНЫЕ ТЕРМИНЫ С КАЖДОГО СЛАЙДА ПРЕЗЕНТАЦИИ)
+           ============================================================================ */
+        const GLOSSARY_TERMS = [
+            {
+                id: 'biosynthesis',
+                en: 'Protein biosynthesis',
+                transcription: '[ˈprəʊtiːn ˌbaɪəʊˈsɪnθəsɪs]',
+                ru: 'Биосинтез белка',
+                slide: '1-2',
+                slideLabel: 'Слайды 1–2',
+                desc: 'Основной биологический процесс в клетках, в ходе которого из аминокислот создаются новые белки взамен разрушенных или выведенных из клетки.'
+            },
+            {
+                id: 'degradation',
+                en: 'Degradation',
+                transcription: '[ˌdeɡrəˈdeɪʃn]',
+                ru: 'Деградация (распад, разрушение)',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Расщепление старых или повреждённых клеточных белков до аминокислот (например, в протеасомах или лизосомах).'
+            },
+            {
+                id: 'enzymes',
+                en: 'Enzymes',
+                transcription: '[ˈenzaɪmz]',
+                ru: 'Ферменты (энзимы)',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Белковые молекулы-катализаторы, ускоряющие биохимические реакции в живых клетках в миллионы раз.'
+            },
+            {
+                id: 'prokaryotes',
+                en: 'Prokaryotes & Eukaryotes',
+                transcription: '[prəʊˈkæriəʊts / juːˈkæriəʊts]',
+                ru: 'Прокариоты и эукариоты',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Безъядерные (бактерии) и ядерные (животные, растения, грибы) организмы. У первых транскрипция и трансляция совмещены, у вторых — разделены ядерной оболочкой.'
+            },
+            {
+                id: 'rna-polymerase',
+                en: 'RNA polymerase',
+                transcription: '[ˌɑːr en ˈeɪ ˈpɒlɪməreɪz]',
+                ru: 'РНК-полимераза',
+                slide: '1-2',
+                slideLabel: 'Слайды 2–3',
+                desc: 'Главный фермент транскрипции, который расплетает двойную спираль ДНК и строит по ней комплементарную цепь пре-мРНК.'
+            },
+            {
+                id: 'nuclear-pore',
+                en: 'Nuclear pore complex',
+                transcription: '[ˈnjuːkliə pɔː ˈkɒmpleks]',
+                ru: 'Комплекс ядерной поры',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Крупный белковый канал в оболочке ядра, через который зрелая мРНК экспортируется в цитоплазму к рибосомам.'
+            },
+            {
+                id: 'protein-folding',
+                en: 'Protein folding',
+                transcription: '[ˈprəʊtiːn ˈfəʊldɪŋ]',
+                ru: 'Фолдинг (сворачивание) белка',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Процесс укладки линейной цепочки аминокислот в правильную трёхмерную (3D) пространственную структуру.'
+            },
+            {
+                id: 'post-translational',
+                en: 'Post-translational modifications',
+                transcription: '[pəʊst trænzˈleɪʃənl]',
+                ru: 'Посттрансляционные модификации',
+                slide: '1-2',
+                slideLabel: 'Слайд 2',
+                desc: 'Химические изменения белка уже после его синтеза на рибосоме (присоединение углеводов, фосфатных групп, отрезание сигнальных участков).'
+            },
+            {
+                id: 'transcription',
+                en: 'Transcription',
+                transcription: '[trænˈskrɪpʃn]',
+                ru: 'Транскрипция',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Первая фаза биосинтеза: «переписывание» генетической информации с участка ДНК в молекулу РНК.'
+            },
+            {
+                id: 'translation',
+                en: 'Translation',
+                transcription: '[trænzˈleɪʃn]',
+                ru: 'Трансляция',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Вторая фаза биосинтеза: «перевод» последовательности нуклеотидов мРНК в последовательность аминокислот белка на рибосоме.'
+            },
+            {
+                id: 'templates',
+                en: 'Templates (Template strand)',
+                transcription: '[ˈtempleɪts]',
+                ru: 'Матрицы (матричная цепь)',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Молекула-образец (ДНК при транскрипции или мРНК при трансляции), по которой синтезируется новая цепь.'
+            },
+            {
+                id: 'pre-spliced',
+                en: 'Pre-spliced, immature mRNA',
+                transcription: '[priː-splaɪst ˌɪməˈtjʊə]',
+                ru: 'Незрелая пре-мРНК (до сплайсинга)',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Первичный транскрипт РНК у эукариот, который ещё содержит как кодирующие (экзоны), так и некодирующие (интроны) участки.'
+            },
+            {
+                id: 'exon-intron',
+                en: 'Exon & Intron',
+                transcription: '[ˈeksɒn / ˈɪntrɒn]',
+                ru: 'Экзон и интрон',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Экзоны — информативные участки гена, остающиеся в зрелой мРНК. Интроны — некодирующие вставки, которые вырезаются.'
+            },
+            {
+                id: 'polyadenylation',
+                en: 'Polyadenylation (Poly A tail)',
+                transcription: '[ˌpɒliəˌdenɪˈleɪʃn]',
+                ru: 'Полиаденилирование (поли-А хвост)',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Присоединение длинной цепочки адениновых нуклеотидов (Poly A tail) к 3\'-концу мРНК для её защиты от разрушения.'
+            },
+            {
+                id: 'splicing',
+                en: 'Splicing',
+                transcription: '[ˈsplaɪsɪŋ]',
+                ru: 'Сплайсинг',
+                slide: '3',
+                slideLabel: 'Слайд 3',
+                desc: 'Процесс вырезания интронов из незрелой пре-мРНК и сшивания оставшихся экзонов в единую зрелую мРНК.'
+            },
+            {
+                id: 'ribosome',
+                en: 'Ribosome',
+                transcription: '[ˈraɪbəsəʊm]',
+                ru: 'Рибосома',
+                slide: '4',
+                slideLabel: 'Слайд 4',
+                desc: 'Немембранный органоид («белковая фабрика»), состоящий из рРНК и белков. Имеет большую и малую субъединицы, а также сайты A, P и E.'
+            },
+            {
+                id: 'subunits',
+                en: 'Large & Small Subunits',
+                transcription: '[ˈsʌbjuːnɪts]',
+                ru: 'Большая и малая субъединицы',
+                slide: '4',
+                slideLabel: 'Слайд 4',
+                desc: 'Две части рибосомы: малая считывает кодоны мРНК, а большая соединяет аминокислоты в пептидную цепь.'
+            },
+            {
+                id: 'trna-adapter',
+                en: 'tRNA (The adapter)',
+                transcription: '[tiː ɑːr en ˈeɪ əˈdæptə]',
+                ru: 'тРНК (молекула-адаптер)',
+                slide: '4',
+                slideLabel: 'Слайд 4',
+                desc: 'Транспортная РНК — «переводчик», который одним концом узнаёт триплет мРНК, а другим приносит соответствующую аминокислоту.'
+            },
+            {
+                id: 'peptide-bond',
+                en: 'Peptide bond',
+                transcription: '[ˈpeptaɪd bɒnd]',
+                ru: 'Пептидная связь',
+                slide: '5',
+                slideLabel: 'Слайд 5',
+                desc: 'Прочная ковалентная химическая связь между аминогруппой одной аминокислоты и карбоксильной группой другой.'
+            },
+            {
+                id: 'hydrolysis',
+                en: 'Hydrolysis of phosphate bonds',
+                transcription: '[haɪˈdrɒləsɪs]',
+                ru: 'Гидролиз фосфатных связей',
+                slide: '5',
+                slideLabel: 'Слайд 5',
+                desc: 'Расщепление высокоэнергетических (макроэргических) связей в молекулах АТФ и ГТФ с выделением энергии для синтеза белка.'
+            },
+            {
+                id: 'codon',
+                en: 'Codon',
+                transcription: '[ˈkəʊdɒn]',
+                ru: 'Кодон (триплет)',
+                slide: '5',
+                slideLabel: 'Слайд 5',
+                desc: 'Тройка последовательных нуклеотидов в мРНК, кодирующая одну конкретную аминокислоту или сигнал остановки синтеза.'
+            },
+            {
+                id: 'common-ancestor',
+                en: 'Common ancestor',
+                transcription: '[ˈkɒmən ˈænsestə]',
+                ru: 'Общий предок',
+                slide: '5',
+                slideLabel: 'Слайд 5',
+                desc: 'Единый предок всех современных форм жизни на Земле, о чём свидетельствует универсальность генетического кода.'
+            }
+        ];
+
+        /* ============================================================================
+           ПОСТРОЧНЫЙ ПЕРЕВОД ПРЕДЛОЖЕНИЙ ПРЕЗЕНТАЦИИ
+           ============================================================================ */
+        const SENTENCE_TRANSLATIONS = [
+            {
+                slide: 'Слайд 2',
+                en: 'Protein biosynthesis, or protein synthesis, is the main biological process that occurs within cells and balances the loss of cellular proteins (through degradation or export) by producing new proteins.',
+                ru: 'Биосинтез белка, или синтез белка, — это основной биологический процесс, происходящий внутри клеток и восполняющий потерю клеточных белков (вследствие их распада или выведения из клетки) за счёт образования новых белков.',
+                notes: 'occurs within cells — происходит внутри клеток; balances the loss — компенсирует/уравновешивает потерю.'
+            },
+            {
+                slide: 'Слайд 2',
+                en: 'Proteins perform a number of key functions as enzymes, structural proteins, or hormones. Protein synthesis is a very similar process for both prokaryotes and eukaryotes, but there are some notable differences.',
+                ru: 'Белки выполняют ряд ключевых функций в качестве ферментов, структурных белков или гормонов. Синтез белка протекает очень схожим образом как у прокариот, так и у эукариот, однако существуют некоторые заметные различия.',
+                notes: 'notable differences — заметные/существенные различия.'
+            },
+            {
+                slide: 'Слайд 3',
+                en: 'Transcription is the process of duplicating a DNA segment into RNA. Translation is a process in biological cells in which proteins are formed using RNA molecules as templates.',
+                ru: 'Транскрипция — это процесс копирования участка ДНК в РНК. Трансляция — это процесс в живых клетках, в ходе которого белки формируются с использованием молекул РНК в качестве матриц.',
+                notes: 'duplicating a DNA segment — копирование отрезка ДНК; using RNA molecules as templates — используя молекулы РНК как матрицы.'
+            },
+            {
+                slide: 'Слайд 3 (Схема)',
+                en: 'THIS ILLUSTRATION shows the conversion of a template DNA strand into pre-mRNA using RNA polymerase.',
+                ru: 'ДАННАЯ ИЛЛЮСТРАЦИЯ показывает преобразование матричной цепи ДНК в пре-мРНК при помощи РНК-полимеразы.',
+                notes: 'conversion of a template DNA strand — превращение/преобразование матричной цепи ДНК.'
+            },
+            {
+                slide: 'Слайд 4',
+                en: 'Ribosome: The "protein factory." It consists of rRNA and proteins. It has two subunits and three sites: A-site, P-site, and E-site. tRNA: The adapter.',
+                ru: 'Рибосома: «белковая фабрика». Она состоит из рРНК и белков. Имеет две субъединицы и три участка (сайта): A-сайт, P-сайт и E-сайт. тРНК: молекула-адаптер.',
+                notes: 'consists of — состоит из; sites — функциональные участки/центры.'
+            },
+            {
+                slide: 'Слайд 5 (Факт 1)',
+                en: 'Translation is one of the most energy-consuming processes in a cell. Building a single peptide bond requires the hydrolysis of at least 4 high-energy phosphate bonds. Cells spend up to 90% of their chemical energy just to make proteins.',
+                ru: 'Трансляция — один из самых энергозатратных процессов в клетке. Построение всего одной пептидной связи требует гидролиза как минимум 4 высокоэнергетических фосфатных связей. Клетки тратят до 90% своей химической энергии только на создание белков.',
+                notes: 'energy-consuming — энергозатратный; at least 4 high-energy phosphate bonds — как минимум 4 макроэргические фосфатные связи.'
+            },
+            {
+                slide: 'Слайд 5 (Факт 2)',
+                en: 'The genetic code is nearly universal. The same codon codes for the same amino acid in bacteria, plants, animals, and humans. This proves that all life on Earth shares a common ancestor.',
+                ru: 'Генетический код практически универсален. Один и тот же кодон шифрует одну и ту же аминокислоту у бактерий, растений, животных и человека. Это доказывает, что вся жизнь на Земле имеет общего предка.',
+                notes: 'nearly universal — практически универсален; shares a common ancestor — имеет общего предка.'
+            }
+        ];
+
+        /* ============================================================================
+           ХЕЛПЕР ДЛЯ СОЗДАНИЯ КЛИКАБЕЛЬНЫХ ТЕРМИНОВ НА СЛАЙДАХ
+           ============================================================================ */
+        function t(termId, displayText) {
+            return `<button type="button" class="term-btn" onclick="openTermPopover('${termId}')">${displayText}</button>`;
+        }
+
+        /* ============================================================================
+           ШАБЛОНЫ 6 СЛАЙДОВ ПРЕЗЕНТАЦИИ (С ВСТРОЕННЫМИ ВЕКТОРНЫМИ SVG-ИЛЛЮСТРАЦИЯМИ)
+           ============================================================================ */
+        const SLIDES = [
+            // СЛАЙД 1: ТИТУЛЬНЫЙ ЛИСТ
+            {
+                number: 1,
+                title: 'Title Slide',
+                render: () => `
+                    <div class="max-w-3xl mx-auto text-center space-y-8 py-4 sm:py-8">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-900 text-xs font-mono uppercase tracking-widest">
+                            Molecular Biology Presentation
+                        </div>
+                        <div class="space-y-4">
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                                PROTEIN ${t('biosynthesis', 'BIOSYNTHESIS')}
+                            </h1>
+                            <div class="w-20 h-1 bg-indigo-900 mx-auto rounded-full"></div>
+                        </div>
+
+                        <div class="bg-slate-50/90 border border-gray-200/90 rounded-2xl p-6 sm:p-8 max-w-xl mx-auto text-left sm:text-center space-y-4">
+                            <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+                                The following students completed the task:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm sm:text-base font-medium text-slate-800">
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Chumakov Ivan</div>
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Korenkov Ilya</div>
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Mekhryakov Matvey</div>
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Zubko Gosha</div>
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Ivanov Alexey</div>
+                                <div class="bg-white px-3.5 py-2 rounded-xl border border-gray-100 shadow-2xs">Bilous Egor</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // СЛАЙД 2: ЧТО ТАКОЕ БИОСИНТЕЗ БЕЛКА + ВЕКТОРНАЯ СХЕМА КЛЕТКИ ЭУКАРИОТА
+            {
+                number: 2,
+                title: 'Protein Biosynthesis Overview',
+                render: () => `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="text-xs font-mono font-semibold text-indigo-800 uppercase tracking-wider">01 / Overview</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">PROTEIN BIOSYNTHESIS</h2>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                ${t('biosynthesis', 'Protein biosynthesis')}, or protein synthesis, is the main biological process that occurs within cells and balances the loss of cellular proteins (through ${t('degradation', 'degradation')} or export) by producing new proteins.
+                            </p>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                Proteins perform a number of key functions as ${t('enzymes', 'enzymes')}, structural proteins, or hormones. Protein synthesis is a very similar process for both ${t('prokaryotes', 'prokaryotes and eukaryotes')}, but there are some notable differences.
+                            </p>
+                            <div class="pt-1 flex flex-wrap gap-2 text-xs">
+                                ${t('rna-polymerase', 'RNA polymerase')}
+                                ${t('nuclear-pore', 'Nuclear pore complex')}
+                                ${t('protein-folding', 'Protein folding')}
+                                ${t('post-translational', 'Post-translational modifications')}
+                            </div>
+                        </div>
+
+                        <!-- Векторная схема эукариотической клетки с этапами 1-6 -->
+                        <div class="lg:col-span-7 bg-slate-50 border border-gray-200 rounded-2xl p-3 sm:p-4">
+                            <svg viewBox="0 0 640 430" class="w-full h-auto" role="img" aria-label="Схема биосинтеза белка в клетке эукариота">
+                                <!-- Цитоплазма (внешняя мембрана клетки) -->
+                                <path d="M95,45 C220,10 460,15 565,95 C635,155 630,305 550,375 C460,430 185,425 85,365 C15,315 15,105 95,45 Z"
+                                      fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+                                <path d="M102,53 C222,20 455,25 557,102 C623,158 618,300 542,367 C455,418 190,414 93,357 C27,310 27,110 102,53 Z"
+                                      fill="none" stroke="#818CF8" stroke-width="1"/>
+
+                                <!-- Ядро (ядерная оболочка с порами) -->
+                                <circle cx="255" cy="175" r="118" fill="#FFF7ED" stroke="#D97706" stroke-width="2.5" stroke-dasharray="38 9"/>
+                                <circle cx="255" cy="175" r="112" fill="none" stroke="#F59E0B" stroke-width="1" stroke-dasharray="36 9"/>
+                                <text x="155" y="92" font-size="11" font-weight="600" fill="#B45309">NUCLEUS</text>
+
+                                <!-- Ядерная пора (Nuclear pore complex) -->
+                                <rect x="132" y="182" width="14" height="10" rx="3" fill="#2563EB"/>
+                                <rect x="247" y="287" width="16" height="11" rx="3" fill="#2563EB"/>
+                                <line x1="88" y1="187" x2="130" y2="187" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+                                <text x="12" y="183" font-size="10.5" font-weight="600" fill="#1E293B">Nuclear pore</text>
+                                <text x="12" y="196" font-size="10.5" font-weight="600" fill="#1E293B">complex</text>
+
+                                <!-- ДНК и РНК-полимераза в ядре -->
+                                <path d="M180,122 Q205,112 220,122 L290,122 Q305,112 330,122" fill="none" stroke="#1D4ED8" stroke-width="2.5"/>
+                                <path d="M180,128 Q205,138 220,128 L290,128 Q305,138 330,128" fill="none" stroke="#3B82F6" stroke-width="2.5"/>
+                                <!-- Пузырь транскрипции -->
+                                <path d="M220,125 Q255,105 290,125 Q255,145 220,125" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+                                <ellipse cx="255" cy="127" rx="16" ry="7" fill="#1E3A8A"/>
+                                <line x1="92" y1="127" x2="235" y2="127" stroke="#475569" stroke-width="1.2"/>
+                                <text x="12" y="130" font-size="10.5" font-weight="600" fill="#1E293B">RNA polymerase</text>
+
+                                <!-- Этап 1: Transcription -->
+                                <line x1="255" y1="143" x2="255" y2="176" stroke="#1E293B" stroke-width="1.5"/>
+                                <polygon points="255,180 251,173 259,173" fill="#1E293B"/>
+                                <circle cx="272" cy="158" r="8" fill="#1E3A8A"/>
+                                <text x="272" y="161.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">1</text>
+                                <text x="285" y="156" font-size="10" font-weight="600" fill="#0F172A">Transcription to</text>
+                                <text x="285" y="168" font-size="10" font-weight="600" fill="#0F172A">produce pre-mRNA</text>
+
+                                <!-- Полоска pre-mRNA -->
+                                <rect x="208" y="185" width="94" height="6" rx="3" fill="#6366F1"/>
+
+                                <!-- Этап 2: Post-transcriptional modification -->
+                                <line x1="255" y1="195" x2="255" y2="226" stroke="#1E293B" stroke-width="1.5"/>
+                                <polygon points="255,230 251,223 259,223" fill="#1E293B"/>
+                                <circle cx="272" cy="210" r="8" fill="#1E3A8A"/>
+                                <text x="272" y="213.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">2</text>
+                                <text x="285" y="208" font-size="10" font-weight="600" fill="#0F172A">Post-transcriptional</text>
+                                <text x="285" y="220" font-size="10" font-weight="600" fill="#0F172A">modification</text>
+
+                                <!-- Этап 3: Export of mature mRNA into cytoplasm -->
+                                <line x1="255" y1="235" x2="255" y2="322" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                                <polygon points="255,328 250,320 260,320" fill="#2563EB"/>
+                                <circle cx="272" cy="308" r="8" fill="#1E3A8A"/>
+                                <text x="272" y="311.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">3</text>
+                                <text x="285" y="306" font-size="10" font-weight="600" fill="#0F172A">Export of mature mRNA</text>
+                                <text x="285" y="318" font-size="10" font-weight="600" fill="#0F172A">into cytoplasm</text>
+
+                                <!-- Этап 4: Translation of mature mRNA -->
+                                <line x1="190" y1="342" x2="320" y2="342" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Рибосомы на мРНК -->
+                                <ellipse cx="225" cy="342" rx="18" ry="11" fill="#D9534F" opacity="0.9"/>
+                                <ellipse cx="285" cy="342" rx="18" ry="11" fill="#D9534F" opacity="0.9"/>
+                                <line x1="108" y1="342" x2="204" y2="342" stroke="#475569" stroke-width="1.2"/>
+                                <text x="12" y="338" font-size="10.5" font-weight="600" fill="#1E293B">Ribosome with</text>
+                                <text x="12" y="351" font-size="10.5" font-weight="600" fill="#1E293B">transfer RNAs</text>
+
+                                <circle cx="215" cy="370" r="8" fill="#1E3A8A"/>
+                                <text x="215" y="373.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">4</text>
+                                <text x="228" y="368" font-size="10" font-weight="600" fill="#0F172A">Translation of</text>
+                                <text x="228" y="380" font-size="10" font-weight="600" fill="#0F172A">mature mRNA</text>
+
+                                <!-- Этап 5: Protein folding -->
+                                <line x1="326" y1="342" x2="365" y2="342" stroke="#1E293B" stroke-width="1.5"/>
+                                <polygon points="370,342 363,338 363,346" fill="#1E293B"/>
+                                <!-- Свёрнутый белок -->
+                                <path d="M378,342 C382,328 394,354 398,334 C402,322 414,356 418,336 C422,326 428,346 432,340"
+                                      fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="378" cy="368" r="8" fill="#1E3A8A"/>
+                                <text x="378" y="371.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">5</text>
+                                <text x="390" y="366" font-size="10" font-weight="600" fill="#0F172A">Protein</text>
+                                <text x="390" y="378" font-size="10" font-weight="600" fill="#0F172A">folding</text>
+
+                                <!-- Этап 6: Post-translational modifications -->
+                                <line x1="438" y1="342" x2="474" y2="342" stroke="#1E293B" stroke-width="1.5"/>
+                                <polygon points="479,342 472,338 472,346" fill="#1E293B"/>
+                                <circle cx="492" cy="336" r="8" fill="#1E3A8A"/>
+                                <text x="492" y="339.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#FFF">6</text>
+                                <text x="504" y="333" font-size="10" font-weight="600" fill="#0F172A">Post-</text>
+                                <text x="504" y="345" font-size="10" font-weight="600" fill="#0F172A">translational</text>
+                                <text x="504" y="357" font-size="10" font-weight="600" fill="#0F172A">modifications</text>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+
+            // СЛАЙД 3: ФАЗЫ И СПЛАЙСИНГ мРНК
+            {
+                number: 3,
+                title: 'Phases & mRNA Splicing',
+                render: () => `
+                    <div class="space-y-6">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-100 pb-4">
+                            <div class="space-y-2 max-w-2xl">
+                                <span class="text-xs font-mono font-semibold text-indigo-800 uppercase tracking-wider">02 / Phases & Processing</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">PROTEIN BIOSYNTHESIS WORK – PHASES</h2>
+                                <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                    Protein synthesis can generally be divided into two phases: ${t('transcription', 'transcription')} and ${t('translation', 'translation')}.
+                                    <strong>Transcription</strong> is the process of duplicating a DNA segment into RNA.
+                                    <strong>Translation</strong> is a process in biological cells in which proteins are formed using RNA molecules as ${t('templates', 'templates')}.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-xs shrink-0">
+                                ${t('pre-spliced', 'Pre-spliced mRNA')}
+                                ${t('exon-intron', 'Exon / Intron')}
+                                ${t('polyadenylation', 'Polyadenylation')}
+                                ${t('splicing', 'Splicing')}
+                            </div>
+                        </div>
+
+                        <!-- SVG-схема процессинга и сплайсинга мРНК -->
+                        <div class="bg-[#FFF9F2] border border-amber-200/70 rounded-2xl p-4 sm:p-6">
+                            <svg viewBox="0 0 680 265" class="w-full h-auto" role="img" aria-label="Схема созревания и сплайсинга мРНК">
+                                <!-- Заголовок схемы -->
+                                <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">Pre-spliced, immature mRNA</text>
+
+                                <!-- Ряд 1: 5' Exon Intron Exon Intron Exon Intron Exon Intron 3' -->
+                                <text x="62" y="54" font-size="13" font-weight="600" fill="#334155">5'</text>
+                                <rect x="82" y="36" width="64" height="26" rx="4" fill="#2563EB"/><text x="114" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="146" y="36" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="178" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="210" y="36" width="64" height="26" rx="4" fill="#2563EB"/><text x="242" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="274" y="36" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="306" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="338" y="36" width="64" height="26" rx="4" fill="#2563EB"/><text x="370" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="402" y="36" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="434" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="466" y="36" width="64" height="26" rx="4" fill="#2563EB"/><text x="498" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="530" y="36" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="562" y="53" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <text x="604" y="54" font-size="13" font-weight="600" fill="#334155">3'</text>
+
+                                <!-- Стрелка 1 -->
+                                <line x1="320" y1="68" x2="320" y2="112" stroke="#334155" stroke-width="1.8"/>
+                                <polygon points="320,118 315,110 325,110" fill="#334155"/>
+                                <text x="334" y="88" font-size="12" font-weight="600" fill="#1E293B">Addition of 5' cap</text>
+                                <text x="334" y="105" font-size="12" font-weight="600" fill="#1E293B">Polyadenylation of 3' end</text>
+
+                                <!-- Ряд 2: Cap + Exon/Intron + Poly A tail -->
+                                <text x="16" y="143" font-size="13" font-weight="600" fill="#334155">5'</text>
+                                <rect x="34" y="125" width="48" height="26" rx="4" fill="#FDE047"/><text x="58" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#713F12">Cap</text>
+                                <rect x="82" y="125" width="64" height="26" rx="4" fill="#2563EB"/><text x="114" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="146" y="125" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="178" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="210" y="125" width="64" height="26" rx="4" fill="#2563EB"/><text x="242" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="274" y="125" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="306" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="338" y="125" width="64" height="26" rx="4" fill="#2563EB"/><text x="370" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="402" y="125" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="434" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="466" y="125" width="64" height="26" rx="4" fill="#2563EB"/><text x="498" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="530" y="125" width="64" height="26" rx="4" fill="#A7F3D0"/><text x="562" y="142" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">Intron</text>
+                                <rect x="594" y="125" width="64" height="26" rx="4" fill="#FDE047"/><text x="626" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#713F12">Poly A tail</text>
+                                <text x="664" y="143" font-size="13" font-weight="600" fill="#334155">3'</text>
+
+                                <!-- Стрелка 2 -->
+                                <line x1="320" y1="157" x2="320" y2="196" stroke="#334155" stroke-width="1.8"/>
+                                <polygon points="320,202 315,194 325,194" fill="#334155"/>
+                                <text x="334" y="183" font-size="12" font-weight="600" fill="#1E293B">Removal of introns by splicing</text>
+
+                                <!-- Ряд 3: Spliced mRNA -->
+                                <text x="144" y="226" font-size="13" font-weight="600" fill="#334155">5'</text>
+                                <rect x="162" y="208" width="48" height="26" rx="4" fill="#FDE047"/><text x="186" y="225" text-anchor="middle" font-size="11" font-weight="700" fill="#713F12">Cap</text>
+                                <rect x="210" y="208" width="64" height="26" rx="4" fill="#2563EB"/><text x="242" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="274" y="208" width="64" height="26" rx="4" fill="#2563EB"/><text x="306" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="338" y="208" width="64" height="26" rx="4" fill="#2563EB"/><text x="370" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="402" y="208" width="64" height="26" rx="4" fill="#2563EB"/><text x="434" y="225" text-anchor="middle" font-size="11" font-weight="600" fill="#FFF">Exon</text>
+                                <rect x="466" y="208" width="66" height="26" rx="4" fill="#FDE047"/><text x="499" y="225" text-anchor="middle" font-size="10.5" font-weight="700" fill="#713F12">Poly A tail</text>
+                                <text x="538" y="226" font-size="13" font-weight="600" fill="#334155">3'</text>
+
+                                <text x="340" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">Spliced mRNA</text>
+                            </svg>
+                        </div>
+
+                        <p class="text-xs sm:text-sm font-mono text-slate-600 bg-slate-100 px-4 py-2.5 rounded-xl border border-slate-200">
+                            ***THIS ILLUSTRATION shows the conversion of a template DNA strand into pre‑mRNA using RNA polymerase.
+                        </p>
+                    </div>
+                `
+            },
+
+            // СЛАЙД 4: МОЛЕКУЛЫ И СТРУКТУРЫ (РИБОСОМА И тРНК)
+            {
+                number: 4,
+                title: 'Molecules and Structures',
+                render: () => `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                        <div class="lg:col-span-6 space-y-5">
+                            <span class="text-xs font-mono font-semibold text-rose-700 uppercase tracking-wider">03 / Molecular Machinery</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">MOLECULES AND STRUCTURES</h2>
+
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-gray-200">
+                                    <h3 class="font-bold text-slate-900 text-base">${t('ribosome', 'Ribosome')}: The "protein factory."</h3>
+                                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                        It consists of rRNA and proteins. It has two ${t('subunits', 'subunits')} and three sites: <strong>A-site</strong>, <strong>P-site</strong>, and <strong>E-site</strong>.
+                                    </p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100">
+                                    <h3 class="font-bold text-indigo-950 text-base">${t('trna-adapter', 'tRNA')}. The adapter</h3>
+                                    <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                        Connects the genetic code on mRNA (codon) with the corresponding amino acid to build the polypeptide chain.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 italic border-l-2 border-rose-400 pl-3">
+                                The ribosome model. The large subunit is highlighted in red, the small subunit in blue. Ribosomal proteins are shown in a lighter shade, rRNA in a darker shade.
+                            </p>
+                        </div>
+
+                        <!-- Детализированная векторная иллюстрация 3D-модели рибосомы (2 ракурса как в презентации) -->
+                        <div class="lg:col-span-6 bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-2xs">
+                            <svg viewBox="0 0 520 300" class="w-full h-auto" role="img" aria-label="Модель рибосомы: большая и малая субъединицы">
+                                <defs>
+                                    <radialGradient id="blueDark" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#3B82F6"/>
+                                        <stop offset="100%" stop-color="#1E3A8A"/>
+                                    </radialGradient>
+                                    <radialGradient id="blueLight" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#BFDBFE"/>
+                                        <stop offset="100%" stop-color="#60A5FA"/>
+                                    </radialGradient>
+                                    <radialGradient id="redDark" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#EF4444"/>
+                                        <stop offset="100%" stop-color="#991B1B"/>
+                                    </radialGradient>
+                                    <radialGradient id="redLight" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#FECACA"/>
+                                        <stop offset="100%" stop-color="#F87171"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Левый ракурс: Малая субъединица слева (синяя), большая справа (красная) -->
+                                <g transform="translate(20, 15)">
+                                    <!-- Малая субъединица (синяя - rRNA тёмно-синий, белки светло-синий) -->
+                                    <path d="M55,40 C25,55 15,115 28,165 C38,205 68,235 98,225 C115,215 110,165 105,125 C102,80 95,25 55,40 Z" fill="url(#blueDark)"/>
+                                    <circle cx="48" cy="70" r="22" fill="url(#blueLight)"/>
+                                    <circle cx="82" cy="52" r="18" fill="url(#blueLight)"/>
+                                    <circle cx="40" cy="135" r="24" fill="url(#blueDark)"/>
+                                    <circle cx="78" cy="115" r="20" fill="url(#blueLight)"/>
+                                    <circle cx="65" cy="185" r="25" fill="url(#blueDark)"/>
+                                    <circle cx="92" cy="165" r="17" fill="url(#blueLight)"/>
+
+                                    <!-- Большая субъединица (красная - rRNA тёмно-красный, белки светло-розовый) -->
+                                    <path d="M105,45 C145,25 205,55 215,115 C222,170 195,225 145,228 C110,230 98,195 102,140 C105,95 85,60 105,45 Z" fill="url(#redDark)"/>
+                                    <circle cx="145" cy="55" r="22" fill="url(#redLight)"/>
+                                    <circle cx="185" cy="85" r="24" fill="url(#redLight)"/>
+                                    <circle cx="132" cy="118" r="26" fill="url(#redDark)"/>
+                                    <circle cx="178" cy="145" r="25" fill="url(#redDark)"/>
+                                    <circle cx="135" cy="182" r="23" fill="url(#redLight)"/>
+                                    <circle cx="172" cy="195" r="20" fill="url(#redLight)"/>
+                                    <line x1="25" y1="245" x2="210" y2="245" stroke="#64748B" stroke-width="1.5"/>
+                                    <text x="118" y="260" text-anchor="middle" font-size="10" fill="#64748B" font-family="monospace">Side View (100 Å)</text>
+                                </g>
+
+                                <!-- Правый ракурс: Фронтальный вид интерфейса субъединиц -->
+                                <g transform="translate(275, 15)">
+                                    <!-- Задний план: большая субъединица -->
+                                    <circle cx="135" cy="85" r="45" fill="url(#redDark)"/>
+                                    <circle cx="165" cy="135" r="42" fill="url(#redLight)"/>
+                                    <circle cx="120" cy="175" r="44" fill="url(#redDark)"/>
+                                    <circle cx="65" cy="155" r="35" fill="url(#redLight)"/>
+                                    <!-- Передний план: малая субъединица -->
+                                    <path d="M85,32 C115,25 142,58 135,98 C128,135 162,155 142,192 C122,222 75,212 62,175 C48,135 55,42 85,32 Z" fill="url(#blueDark)"/>
+                                    <circle cx="112" cy="75" r="24" fill="url(#blueLight)"/>
+                                    <circle cx="82" cy="118" r="26" fill="url(#blueDark)"/>
+                                    <circle cx="122" cy="145" r="25" fill="url(#blueLight)"/>
+                                    <circle cx="88" cy="178" r="22" fill="url(#blueLight)"/>
+                                    <line x1="25" y1="245" x2="210" y2="245" stroke="#64748B" stroke-width="1.5"/>
+                                    <text x="118" y="260" text-anchor="middle" font-size="10" fill="#64748B" font-family="monospace">Crown View (100 Å)</text>
+                                </g>
+
+                                <!-- Легенда внизу -->
+                                <g transform="translate(35, 286)" font-size="10.5" fill="#334155">
+                                    <circle cx="6" cy="-3" r="5" fill="#1E3A8A"/><text x="16" y="0">Small subunit (rRNA)</text>
+                                    <circle cx="145" cy="-3" r="5" fill="#93C5FD"/><text x="155" y="0">Proteins</text>
+                                    <circle cx="225" cy="-3" r="5" fill="#B91C1C"/><text x="235" y="0">Large subunit (rRNA)</text>
+                                    <circle cx="365" cy="-3" r="5" fill="#FCA5A5"/><text x="375" y="0">Proteins</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                `
+            },
+
+            // СЛАЙД 5: ИНТЕРЕСНЫЕ ФАКТЫ
+            {
+                number: 5,
+                title: 'Interesting Facts',
+                render: () => `
+                    <div class="max-w-4xl mx-auto space-y-6 py-2">
+                        <div class="text-center space-y-1">
+                            <span class="text-xs font-mono font-semibold text-indigo-800 uppercase tracking-wider">04 / Key Insights</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">INTERESTING FACTS</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                            <!-- Карточка 1: Huge Energy Cost -->
+                            <div class="bg-rose-50/40 border border-rose-200/80 rounded-2xl p-6 sm:p-7 space-y-4 flex flex-col justify-between">
+                                <div class="space-y-3">
+                                    <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-slate-900">Huge Energy Cost</h3>
+                                    <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                        ${t('translation', 'Translation')} is one of the most energy-consuming processes in a cell. Building a single ${t('peptide-bond', 'peptide bond')} requires the ${t('hydrolysis', 'hydrolysis')} of at least <strong>4 high-energy phosphate bonds</strong>. Cells spend up to <strong>90%</strong> of their chemical energy just to make proteins.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-rose-200/60 flex items-center justify-between text-xs font-mono text-rose-800">
+                                    <span>1 peptide bond ≥ 4 ATP/GTP</span>
+                                    <span class="font-bold">Up to 90% cell energy</span>
+                                </div>
+                            </div>
+
+                            <!-- Карточка 2: Universal Language -->
+                            <div class="bg-indigo-50/40 border border-indigo-200/80 rounded-2xl p-6 sm:p-7 space-y-4 flex flex-col justify-between">
+                                <div class="space-y-3">
+                                    <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-slate-900">Universal Language</h3>
+                                    <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                                        The genetic code is nearly universal. The same ${t('codon', 'codon')} codes for the same amino acid in bacteria, plants, animals, and humans. This proves that all life on Earth shares a ${t('common-ancestor', 'common ancestor')}.
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-indigo-200/60 flex items-center justify-between text-xs font-mono text-indigo-900">
+                                    <span>Bacteria • Plants • Humans</span>
+                                    <span class="font-bold">1 Universal Code</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            // СЛАЙД 6: ФИНАЛЬНЫЙ СЛАЙД + КАЛАМБУР «БЕЛКИ В БЕЛКЕ / БЕЛКИ В БЕЛКЕ»
+            {
+                number: 6,
+                title: 'Thank You for Your Attention',
+                render: () => `
+                    <div class="max-w-4xl mx-auto text-center space-y-6 py-2">
+                        <div class="space-y-2">
+                            <span class="text-xs font-mono font-semibold text-indigo-800 uppercase tracking-wider">05 / Conclusion</span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">THANK YOU FOR YOUR ATTENTION</h2>
+                        </div>
+
+                        <!-- Визуализация биологического каламбура из 6-го слайда презентации -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto pt-2">
+                            <!-- Левая карточка: Белки в белке (белок внутри белки) -->
+                            <div class="bg-slate-50 border border-gray-200 rounded-2xl p-5 flex flex-col items-center justify-between space-y-3">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">Бе́лки в белке́</span>
+                                <svg viewBox="0 0 220 180" class="w-48 h-40">
+                                    <!-- Стилизованный силуэт белки (теплый терракотовый) -->
+                                    <path d="M135,155 C165,155 195,130 195,90 C195,55 170,25 145,35 C132,40 135,68 145,85 C135,88 122,78 115,62 C118,45 108,35 95,40 C85,44 82,55 86,65 C75,75 72,102 80,128 C72,135 68,148 82,155 Z"
+                                          fill="#C26D38"/>
+                                    <!-- Ушко и глаз -->
+                                    <polygon points="96,40 94,26 104,36" fill="#A85525"/>
+                                    <circle cx="93" cy="50" r="2.5" fill="#1E293B"/>
+                                    <!-- Схема альфа-спирали белка внутри белки -->
+                                    <g transform="translate(96, 85) rotate(-15)">
+                                        <rect x="-4" y="-4" width="46" height="52" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+                                        <path d="M4,6 C28,6 28,18 4,18 C28,18 28,30 4,30 C28,30 28,42 4,42"
+                                              fill="none" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round"/>
+                                        <line x1="10" y1="12" x2="24" y2="12" stroke="#94A3B8" stroke-dasharray="2 2"/>
+                                        <line x1="10" y1="24" x2="24" y2="24" stroke="#94A3B8" stroke-dasharray="2 2"/>
+                                        <line x1="10" y1="36" x2="24" y2="36" stroke="#94A3B8" stroke-dasharray="2 2"/>
+                                    </g>
+                                </svg>
+                                <span class="text-xs text-slate-500">Молекулы белка́ внутри бе́лки</span>
+                            </div>
+
+                            <!-- Правая карточка: Белки в белке (белочки внутри альфа-спирали белка) -->
+                            <div class="bg-slate-50 border border-gray-200 rounded-2xl p-5 flex flex-col items-center justify-between space-y-3">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">Бе́лки в белке́</span>
+                                <svg viewBox="0 0 220 180" class="w-48 h-40">
+                                    <!-- Альфа-спираль белка (полипептидный остов) -->
+                                    <path d="M55,25 C165,25 165,65 55,65 C165,65 165,105 55,105 C165,105 165,145 55,145"
+                                          fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                                    <!-- Водородные связи -->
+                                    <line x1="85" y1="25" x2="85" y2="65" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                    <line x1="135" y1="65" x2="135" y2="105" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                    <line x1="85" y1="105" x2="85" y2="145" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                    <!-- Подписи радикалов R, N, H, C=O -->
+                                    <text x="38" y="28" font-size="9" font-family="monospace" fill="#475569">R-CH</text>
+                                    <text x="152" y="68" font-size="9" font-family="monospace" fill="#475569">C=O</text>
+                                    <text x="38" y="108" font-size="9" font-family="monospace" fill="#475569">N-H</text>
+                                    <text x="152" y="148" font-size="9" font-family="monospace" fill="#475569">R-CH</text>
+
+                                    <!-- Три маленькие белки внутри витков спирали -->
+                                    <g transform="translate(105, 33) scale(0.22)">
+                                        <path d="M55,95 C85,95 105,70 105,35 C105,5 85,-15 65,-5 C55,0 58,25 65,40 C55,42 42,32 35,18 C38,5 28,-5 18,0 C10,4 8,14 12,22 C2,32 0,55 8,75 C2,82 -2,90 10,95 Z" fill="#C26D38"/>
+                                    </g>
+                                    <g transform="translate(75, 73) scale(0.22)">
+                                        <path d="M55,95 C85,95 105,70 105,35 C105,5 85,-15 65,-5 C55,0 58,25 65,40 C55,42 42,32 35,18 C38,5 28,-5 18,0 C10,4 8,14 12,22 C2,32 0,55 8,75 C2,82 -2,90 10,95 Z" fill="#C26D38"/>
+                                    </g>
+                                    <g transform="translate(105, 113) scale(0.22)">
+                                        <path d="M55,95 C85,95 105,70 105,35 C105,5 85,-15 65,-5 C55,0 58,25 65,40 C55,42 42,32 35,18 C38,5 28,-5 18,0 C10,4 8,14 12,22 C2,32 0,55 8,75 C2,82 -2,90 10,95 Z" fill="#C26D38"/>
+                                    </g>
+                                </svg>
+                                <span class="text-xs text-slate-500">Лесные бе́лки в α-спирали белка́</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        /* ============================================================================
+           СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ЛОГИКА НАВИГАЦИИ
+           ============================================================================ */
+        let currentSlideIndex = 0;
+        let currentGlossaryFilter = 'all';
+        let isFlashcardMode = false;
+        let activePopoverTermId = null;
+
+        // Переключение основных вкладок (Презентация / Словарь / Памятка)
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-950', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.add('bg-white', 'text-indigo-950', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ============================================================================
+           ЛОГИКА СЛАЙД-ПЛЕЕРА И РЕЖИМА СЕТКИ
+           ============================================================================ */
+        function renderSlide() {
+            const slide = SLIDES[currentSlideIndex];
+            const container = document.getElementById('active-slide-container');
+            container.innerHTML = slide.render();
+
+            // Обновление прогресс-бара и счётчика
+            const progress = ((currentSlideIndex + 1) / SLIDES.length) * 100;
+            document.getElementById('slide-progress-bar').style.width = `${progress}%`;
+            document.getElementById('slide-footer-counter').textContent = `Slide ${currentSlideIndex + 1} / ${SLIDES.length}`;
+
+            // Кнопки Назад / Вперёд
+            document.getElementById('prev-slide-btn').disabled = currentSlideIndex === 0;
+            document.getElementById('next-slide-btn').disabled = currentSlideIndex === SLIDES.length - 1;
+
+            // Точки навигации
+            const dotsContainer = document.getElementById('slide-dots');
+            dotsContainer.innerHTML = SLIDES.map((s, idx) => `
+                <button type="button" onclick="goToSlide(${idx})" aria-label="Слайд ${idx + 1}"
+                    class="h-2.5 rounded-full transition-all ${idx === currentSlideIndex ? 'w-7 bg-indigo-900' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}">
+                </button>
+            `).join('');
+        }
+
+        function changeSlide(delta) {
+            const next = currentSlideIndex + delta;
+            if (next >= 0 && next < SLIDES.length) {
+                currentSlideIndex = next;
+                renderSlide();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            renderSlide();
+        }
+
+        function setPresentationMode(mode) {
+            const singleView = document.getElementById('presentation-single-view');
+            const gridView = document.getElementById('presentation-grid-view');
+            const singleBtn = document.getElementById('view-single-btn');
+            const gridBtn = document.getElementById('view-grid-btn');
+
+            if (mode === 'single') {
+                singleView.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                singleBtn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+                singleBtn.classList.remove('text-slate-600');
+                gridBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+                gridBtn.classList.add('text-slate-600');
+            } else {
+                singleView.classList.add('hidden');
+                gridView.classList.remove('hidden');
+                gridBtn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+                gridBtn.classList.remove('text-slate-600');
+                singleBtn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+                singleBtn.classList.add('text-slate-600');
+
+                // Рендерим все 6 слайдов в сетке
+                gridView.innerHTML = SLIDES.map((s, idx) => `
+                    <div class="bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden">
+                        <div class="px-5 py-2.5 bg-slate-50 border-b border-gray-100 flex items-center justify-between text-xs text-slate-500">
+                            <span class="font-mono font-semibold text-indigo-900">Slide ${idx + 1} / ${SLIDES.length}</span>
+                            <button type="button" onclick="goToSlide(${idx}); setPresentationMode('single');" class="text-indigo-700 hover:underline font-medium">
+                                Открыть на весь экран
+                            </button>
+                        </div>
+                        <div class="p-5 sm:p-8">${s.render()}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Поддержка клавиатуры (стрелки влево/вправо и Esc для закрытия карточки)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTermPopover();
+                return;
+            }
+            const isPresentationVisible = !document.getElementById('panel-presentation').classList.contains('hidden');
+            const isSingleMode = !document.getElementById('presentation-single-view').classList.contains('hidden');
+            if (isPresentationVisible && isSingleMode && document.activeElement.tagName !== 'INPUT') {
+                if (e.key === 'ArrowRight') changeSlide(1);
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+            }
+        });
+
+        // Поддержка свайпов на сенсорных экранах (телефонах)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const touchArea = document.getElementById('slide-touch-area');
+        touchArea.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        touchArea.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) changeSlide(1); // Свайп влево -> следующий слайд
+                else changeSlide(-1);         // Свайп вправо -> предыдущий слайд
+            }
+        }, { passive: true });
+
+        /* ============================================================================
+           ЛОГИКА ВСПЛЫВАЮЩЕГО ОКНА ПЕРЕВОДА ТЕРМИНА (POPOVER)
+           ============================================================================ */
+        function openTermPopover(termId) {
+            const term = GLOSSARY_TERMS.find(item => item.id === termId);
+            if (!term) return;
+            activePopoverTermId = termId;
+
+            document.getElementById('popover-slide-badge').textContent = term.slideLabel;
+            document.getElementById('popover-en').textContent = term.en;
+            document.getElementById('popover-transcription').textContent = term.transcription;
+            document.getElementById('popover-ru').textContent = term.ru;
+            document.getElementById('popover-desc').textContent = term.desc;
+
+            const backdrop = document.getElementById('term-popover-backdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+        }
+
+        function closeTermPopover() {
+            const backdrop = document.getElementById('term-popover-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+        }
+
+        function jumpToGlossaryFromPopover() {
+            const term = GLOSSARY_TERMS.find(item => item.id === activePopoverTermId);
+            closeTermPopover();
+            switchTab('glossary');
+            if (term) {
+                setGlossaryFilter('all');
+                const searchInput = document.getElementById('glossary-search');
+                searchInput.value = term.en.split(' ')[0];
+                renderGlossary();
+            }
+        }
+
+        /* ============================================================================
+           ЛОГИКА ВКЛАДКИ «СЛОВАРЬ И ПЕРЕВОД»
+           ============================================================================ */
+        function setGlossaryFilter(filterVal) {
+            currentGlossaryFilter = filterVal;
+            document.querySelectorAll('.glossary-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterVal) {
+                    btn.classList.add('bg-indigo-900', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                } else {
+                    btn.classList.remove('bg-indigo-900', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+            renderGlossary();
+        }
+
+        function toggleFlashcardMode() {
+            isFlashcardMode = !isFlashcardMode;
+            const btnText = document.getElementById('flashcard-btn-text');
+            btnText.textContent = isFlashcardMode ? 'Режим самопроверки: Вкл' : 'Режим самопроверки: Выкл';
+            renderGlossary();
+        }
+
+        function revealCard(cardEl) {
+            const hiddenBox = cardEl.querySelector('.flashcard-answer');
+            if (hiddenBox) {
+                hiddenBox.classList.remove('blur-sm', 'select-none', 'opacity-40');
+            }
+        }
+
+        function renderGlossary() {
+            const query = document.getElementById('glossary-search').value.trim().toLowerCase();
+            const grid = document.getElementById('glossary-grid');
+
+            const filtered = GLOSSARY_TERMS.filter(item => {
+                const matchesFilter = currentGlossaryFilter === 'all' || item.slide === currentGlossaryFilter;
+                const matchesSearch = !query ||
+                    item.en.toLowerCase().includes(query) ||
+                    item.ru.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white border border-gray-200 rounded-2xl p-8 text-center text-slate-500 text-sm">
+                        По вашему запросу ничего не найдено. Попробуйте изменить фильтр или поисковый запрос.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="revealCard(this)" class="bg-white border border-gray-200 hover:border-indigo-200 rounded-2xl p-5 shadow-2xs flex flex-col justify-between space-y-3 transition ${isFlashcardMode ? 'cursor-pointer' : ''}">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${item.slideLabel}</span>
+                            ${isFlashcardMode ? '<span class="text-[11px] text-indigo-600 font-medium">Нажмите, чтобы проверить</span>' : ''}
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${item.en}</h3>
+                        <p class="text-xs font-mono text-slate-400">${item.transcription}</p>
+                    </div>
+
+                    <div class="flashcard-answer pt-2.5 border-t border-gray-100 space-y-1.5 transition-all duration-200 ${isFlashcardMode ? 'blur-sm select-none opacity-40' : ''}">
+                        <p class="text-sm font-semibold text-indigo-900">${item.ru}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSentenceBreakdowns() {
+            const container = document.getElementById('sentence-breakdown-list');
+            container.innerHTML = SENTENCE_TRANSLATIONS.map(item => `
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-gray-200/80 space-y-2.5">
+                    <span class="inline-block text-[11px] font-mono font-semibold uppercase px-2 py-0.5 rounded bg-indigo-100/80 text-indigo-900">${item.slide}</span>
+                    <p class="text-sm font-medium text-slate-900 leading-relaxed">${item.en}</p>
+                    <p class="text-sm text-indigo-950 bg-white p-3 rounded-lg border border-gray-100 leading-relaxed">${item.ru}</p>
+                    <p class="text-xs text-slate-500"><strong class="text-slate-700">Ключевые обороты:</strong> ${item.notes}</p>
+                </div>
+            `).join('');
+        }
+
+        /* ============================================================================
+           ПОИСК ПО РАЗДЕЛАМ ПАМЯТКИ
+           ============================================================================ */
+        function filterGuideSections() {
+            const query = document.getElementById('guide-search').value.trim().toLowerCase();
+            document.querySelectorAll('#guide-sections-container .guide-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (!query || text.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        /* ============================================================================
+           ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+           ============================================================================ */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSlide();
+            renderGlossary();
+            renderSentenceBreakdowns();
+        });
+    </script>
+</body>
+</html>
